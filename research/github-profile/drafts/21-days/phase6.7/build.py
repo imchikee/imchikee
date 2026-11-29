@@ -18,22 +18,22 @@ NEAREST = Image.Resampling.NEAREST
 LANCZOS = Image.Resampling.LANCZOS
 
 # Start frame, character cel, discovery cel, review label.
+# One calm deliberate focus adjustment (paw-only, face locked to P0), then
+# magnifying discovery bubble -> smooth one-way joyful smile (zero face jitter).
 TRACK = (
     (0, "original", None, "original"),
-    (10, "focus_1", None, "focus_1"),
-    (14, "focus_2", None, "focus_2"),
-    (30, "focus_1", None, None),
-    (34, "focus_2", None, None),
-    (44, "focus_1", None, None),
-    (48, "original", "bubble_in", "bubble_in"),
-    (53, "original", "bubble_show", "bubble_show"),
-    (62, "joy_in", "bubble_sparkle", "joy_in"),
-    (67, "joy_smile", "bubble_show", "joy_smile"),
-    (85, "joy_smile", "bubble_sparkle", "bubble_sparkle"),
-    (92, "joy_breathe", "bubble_in", "bubble-out"),
-    (96, "joy_breathe", None, "joy_breathe"),
-    (115, "joy_smile", None, None),
-    (134, "joy_smile", None, "end-joy"),
+    (22, "focus_1", None, "focus_1"),
+    (27, "focus_2", None, "focus_2"),
+    (47, "focus_1", None, None),
+    (52, "original", None, None),
+    (64, "original", "bubble_in", "bubble_in"),
+    (68, "original", "bubble_show", "bubble_show"),
+    (72, "joy_in", "bubble_sparkle", "joy_in"),
+    (77, "joy_smile", "bubble_show", "joy_smile"),
+    (95, "joy_smile", "bubble_sparkle", "bubble_sparkle"),
+    (105, "joy_smile", "bubble_in", "bubble-out"),
+    (110, "joy_smile", None, None),
+    (117, "joy_in", None, "end-calm-smile"),
 )
 
 # Edit window is inside the cheeks, well below the hat and above the paw.
@@ -42,11 +42,25 @@ FACE = (
     (636, 420), (625, 453), (591, 476), (566, 481), (565, 506), (553, 524), (549, 532),
     (513, 531), (487, 507), (438, 498), (406, 476),
 )
+# Paw-only edit window for focus_1 / focus_2 so the entire head, face, glasses,
+# cheeks, ears, and cap stay 100% locked to P0 with zero jitter.
+PAW_ONLY = (
+    (452, 628), (464, 574), (492, 536), (534, 514), (578, 514),
+    (586, 558), (576, 622), (538, 646), (474, 644),
+)
+# Keep the microscope body to the right of the paw-contact edge strictly locked.
+SCOPE_FOR_PAW = (
+    (514, 675), (548, 668), (556, 645), (576, 616), (584, 578),
+    (586, 550), (582, 522), (588, 510), (589, 503), (583, 495),
+    (586, 484), (590, 478), (580, 461), (573, 457), (568, 450),
+    (567, 441), (569, 431), (578, 423), (587, 419), (596, 422),
+    (602, 428), (607, 437), (613, 447), (624, 464), (639, 464),
+    (648, 471), (714, 548), (714, 573), (703, 592), (734, 595),
+    (741, 624), (720, 650), (777, 671), (778, 717), (709, 734), (512, 727),
+)
 EDIT_BOX = (258, 216, 754, 628)
-# The painted crops have small differences in registration. Pin the near
-# lens to P0's height, with a 3-native-pixel drop in the breathing cel.
-FACE_Y = {"joy_in": 0, "joy_smile": 6, "joy_breathe": -3}
-NEAR_X = {"joy_in": 4, "joy_smile": 3, "joy_breathe": 3}
+FACE_Y = {"joy_in": 0, "joy_smile": 3}
+NEAR_X = {"joy_in": 4, "joy_smile": 3}
 # The source eyepiece partly swallows the far eyelid. Reserve the usable
 # lens interior so the smile ink can end just before the fixed ocular.
 FAR_LENS = ((553, 433), (559, 426), (572, 425), (565, 435),
@@ -60,20 +74,15 @@ SCOPE_EDGE = (
 )
 
 
-def focus_plates(p0, matte):
-    crown = polygon(PRIOR["LINKED_CROWN"]).filter(ImageFilter.MaxFilter(11))
-    crown = crown.filter(ImageFilter.GaussianBlur(3))
+def focus_plates(p0, paw_matte):
     plates = {}
     for name in ("focus_1", "focus_2"):
-        dx, dy = PRIOR["CROWN_SHIFT"][name]
         previous = PRIOR["PREVIOUS"]
         left, top, right, bottom = previous["ALIGN"].get(name, previous["CHARACTER_BOX"])
         donor = load_rgb(ROOT / "source" / f"{name}.png")
         painted = Image.new("RGB", SIZE)
         painted.paste(donor.resize((right - left, bottom - top), LANCZOS), (left, top))
-        linked = Image.composite(ImageChops.offset(p0, dx, dy), painted,
-                                 ImageChops.offset(crown, dx, dy))
-        plates[name] = Image.composite(linked, p0, matte)
+        plates[name] = Image.composite(painted, p0, paw_matte)
     return plates
 
 
@@ -82,25 +91,23 @@ def joy_plates(p0, matte):
     near = polygon(((0, 0), (520, 0), (520, 839), (0, 839)))
     near = near.filter(ImageFilter.GaussianBlur(6))
     plates = {}
-    for name in ("joy_in", "joy_smile", "joy_breathe"):
+    for name in ("joy_in", "joy_smile"):
         paint = load_rgb(ROOT / "source" / f"{name}.png")
         painted = p0.copy()
         painted.paste(paint.resize((right - left, bottom - top), LANCZOS), (left, top + FACE_Y[name]))
 
-        dy = 3 if name == "joy_breathe" else 0
         # Lift out the clipped ink and re-use the near eyelid's own pencil
         # pigment at far-eye scale, tucked into the same lens.
-        interior = polygon([(x, y + dy) for x, y in FAR_LENS])
-        interior = interior.filter(ImageFilter.GaussianBlur(0.7))
-        fur = painted.crop((541, 398 + dy, 564, 425 + dy))
+        interior = polygon(FAR_LENS).filter(ImageFilter.GaussianBlur(0.7))
+        fur = painted.crop((541, 398, 564, 425))
         cleaned = painted.copy()
-        cleaned.paste(fur, (549, 424 + dy))
+        cleaned.paste(fur, (549, 424))
         painted = Image.composite(cleaned, painted, interior)
 
-        ink = painted.crop(tuple(v + dy if i % 2 else v for i, v in enumerate(NEAR_LID)))
+        ink = painted.crop(NEAR_LID)
         ink = ink.convert("L").point(lambda v: max(0, min(255, (142 - v) * 3)))
         ink = ink.resize((11, 9), LANCZOS)
-        painted.paste((62, 33, 16), (551, 434 + dy, 562, 443 + dy), ink)
+        painted.paste((62, 33, 16), (551, 434, 562, 443), ink)
         painted = Image.composite(ImageChops.offset(painted, NEAR_X[name], 0), painted, near)
         plates[name] = Image.composite(painted, p0, matte)
     return plates
@@ -113,15 +120,17 @@ def main():
         "TITLE", "DNA_AND_PLANT", "LEFT_STACK", "TUBES_AND_RACK",
         "CANDLE", "RIGHT_GLASS", "CULTURE_DISH",
     )]
-    scope = polygon(PRIOR["MICROSCOPE"])
-    props.append(scope)
+    scope_paw = polygon(SCOPE_FOR_PAW)
+    props.append(scope_paw)
     artwork = polygon(BASE["ART"])
     fixed_props = union(props)
-    focus_matte = PRIOR["pose_matte"](union((fixed_props, artwork)))
+    paw_matte = ImageChops.subtract(polygon(PAW_ONLY).filter(ImageFilter.GaussianBlur(4.5)),
+                                    fixed_props)
+    scope_face = polygon(PRIOR["MICROSCOPE"])
     face_matte = ImageChops.subtract(polygon(FACE).filter(ImageFilter.GaussianBlur(4)),
-                                    union((fixed_props, polygon(SCOPE_EDGE))))
-    characters = {"original": p0, **focus_plates(p0, focus_matte), **joy_plates(p0, face_matte)}
-    masks = {"original": Image.new("L", SIZE), "focus_1": focus_matte, "focus_2": focus_matte}
+                                     union((fixed_props, scope_face, polygon(SCOPE_EDGE))))
+    characters = {"original": p0, **focus_plates(p0, paw_matte), **joy_plates(p0, face_matte)}
+    masks = {"original": Image.new("L", SIZE), "focus_1": paw_matte, "focus_2": paw_matte}
     masks.update({name: face_matte for name in characters if name.startswith("joy_")})
     # Same placement and texture processing as Phase 6.6, using the local originals.
     PRIOR["cue_plates"].__globals__["ROOT"] = ROOT
@@ -153,7 +162,7 @@ def main():
     assert len(timeline) == COUNT
     assert timeline[0][0].tobytes() == p0.tobytes()
     assert timeline[0][1].tobytes() == p0_display.tobytes()
-    assert timeline[-1] == render("joy_smile", None)
+    assert timeline[-1] == render("joy_in", None)
 
     native_dir = ROOT / "keyframes"
     native_dir.mkdir(exist_ok=True)
