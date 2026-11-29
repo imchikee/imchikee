@@ -66,14 +66,19 @@ EARS = (
     [(268, 130), (274, 120), (284, 115), (293, 119), (299, 127),
      (300, 137), (296, 146), (289, 150), (280, 141)],
 )
+JOY_EYES = (
+    [(146, 132), (160, 128), (177, 130), (183, 141), (180, 156),
+     (166, 161), (150, 157), (144, 145)],
+    [(205, 136), (221, 132), (237, 137), (242, 151), (237, 166),
+     (221, 169), (207, 164), (202, 150)],
+)
 FACE_FEATURES = (
-    [(151, 142), (155, 134), (164, 131), (175, 134), (181, 143), (178, 150),
-     (168, 144), (162, 146), (155, 149)],
-    [(207, 149), (214, 141), (226, 141), (235, 145), (240, 158),
-     (236, 161), (224, 153), (216, 154), (210, 156)],
-    [(180, 141), (188, 140), (196, 145), (194, 151), (203, 151),
-     (206, 157), (196, 172), (190, 178), (179, 176), (174, 167),
-     (170, 152), (176, 149), (181, 150)],
+    [(146, 130), (164, 127), (181, 130), (183, 143), (180, 157),
+     (166, 161), (150, 157), (144, 145)],
+    [(205, 135), (221, 132), (237, 137), (242, 151), (237, 166),
+     (221, 169), (207, 164), (202, 150)],
+    [(176, 139), (188, 138), (199, 142), (205, 152), (206, 162),
+     (198, 179), (190, 185), (178, 184), (173, 171), (169, 155)],
 )
 FLASK_PAW = [
     (134, 184), (143, 181), (154, 181), (161, 184), (161, 192),
@@ -122,13 +127,12 @@ PAINTED_STAGES = ("Y_rejuv_0", *SHEDDING)
 DRINKING = ("Y_aged_start", "Y_aged_gulp_in", "Y_aged_gulp",
             "Y_aged_lower_in", "Y_aged_lower_out")
 TRACK = (
-    (0, "Y_aged_start"), (10, "Y_aged_gulp_in"), (14, "Y_aged_gulp"),
-    (30, "Y_aged_gulp_in"), (34, "Y_aged_lower_in"), (39, "Y_aged_lower_out"),
-    (44, "Y_rejuv_0"), (52, "Y_shed_1"), (64, "Y_shed_2"),
-    (76, "Y_shed_3"), (86, "Y_young_joy"), (92, "Y_young"), (116, "Y_young_joy"),
-    (125, "Y_young"),
+    (0, "Y_aged_start"), (12, "Y_aged_gulp_in"), (16, "Y_aged_gulp"),
+    (34, "Y_aged_gulp_in"), (38, "Y_aged_lower_in"), (44, "Y_aged_lower_out"),
+    (50, "Y_rejuv_0"), (60, "Y_shed_1"), (74, "Y_shed_2"),
+    (88, "Y_shed_3"), (100, "Y_young_joy"), (107, "Y_young"),
 )
-MOMENTS = (0, 10, 14, 34, 39, 44, 52, 64, 76, 86, 92, 137)
+MOMENTS = (0, 12, 16, 38, 44, 50, 60, 74, 88, 100, 107, 137)
 
 
 def load_rgb(path):
@@ -251,10 +255,14 @@ def union(*contours):
 
 
 def rigid_matte():
-    features = (CAP, *EARS, *FACE_FEATURES, FLASK_PAW, RIGHT_PAW)
-    core = union(*features)
-    edge = core.filter(ImageFilter.GaussianBlur(1.2))
-    return ImageChops.lighter(core, edge), core
+    props = (CAP, *EARS, FLASK_PAW, RIGHT_PAW)
+    prop_core = union(*props)
+    face_full = union(*FACE_FEATURES)
+    face_core = face_full.filter(ImageFilter.MinFilter(5))
+    core = ImageChops.lighter(prop_core, face_core)
+    prop_soft = ImageChops.lighter(prop_core, prop_core.filter(ImageFilter.GaussianBlur(1.2)))
+    face_soft = ImageChops.lighter(face_core, face_full.filter(ImageFilter.GaussianBlur(2.8)))
+    return ImageChops.lighter(prop_soft, face_soft), core
 
 
 def verify_warmth(natives):
@@ -372,15 +380,16 @@ def main():
         plates[name], registration = register(p0, donor)
         print(f"{name}: scale percent delta, x, y = {registration}")
 
-    # Rebuild the approved young pair with its original mattes. The blink
-    # changes only the face and uses the same wall, flask, cap and body.
+    # Rebuild the approved young pair with aligned eye centers and locked
+    # nose/mouth so opening the eyes happens cleanly in place with zero drop.
     prior = runpy.run_path(str(ROOT.parent / "phase7.1" / "build.py"))
     finale_matte, _ = prior["pose_masks"]()
-    joy_face = feather(polygon(prior["JOY_FACE"]), 5, 2)
+    joy_eyes = feather(union(*JOY_EYES), 3, 2.2)
     young, _ = register(p0, load_rgb(ROOT / "source/Y_young.png"))
     joy, _ = register(p0, load_rgb(ROOT / "source/Y_young_joy.png"))
+    joy_aligned = ImageChops.offset(joy, -1, 4)
     plates["Y_young"] = Image.composite(young, p0, finale_matte)
-    plates["Y_young_joy"] = Image.composite(joy, plates["Y_young"], joy_face)
+    plates["Y_young_joy"] = Image.composite(joy_aligned, plates["Y_young"], joy_eyes)
     young_joy = Image.composite(p0, plates["Y_young_joy"], scenery)
     calm_bg = Image.composite(p0, plates["Y_aged_start"], scenery)
 
