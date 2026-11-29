@@ -133,6 +133,27 @@ def display(native, resampler=Image.Resampling.LANCZOS):
     return native.resize(DISPLAY, resampler, box=(left, 0, left + visible_width, SIZE[1]))
 
 
+def align_page_scan(plate):
+    """Reduce the scan to 2–3 px without translating the surrounding chalk."""
+    xs = (360, 410, 651, 718)
+    ys = (342, 393, 577, 606)
+    mesh = []
+    for left, right in zip(xs, xs[1:]):
+        for top, bottom in zip(ys, ys[1:]):
+            corners = ((left, top), (left, bottom), (right, bottom), (right, top))
+            source = []
+            for x, y in corners:
+                # Shift the entire painted face and paw as one surface.
+                if x in xs[1:-1] and y in ys[1:-1]:
+                    x, y = x + 3, y - 2
+                source.extend((x, y))
+            mesh.append(((left, top, right, bottom), source))
+    aligned = plate.transform(SIZE, Image.Transform.MESH, mesh, Image.Resampling.BICUBIC)
+    region = (xs[0], ys[0], xs[-1], ys[-1])
+    plate.paste(aligned.crop(region), region)
+    return plate
+
+
 def assert_fixed(base, frame, fixed):
     difference = ImageChops.difference(base, frame)
     assert not ImageChops.multiply(difference, fixed.convert("RGB")).getbbox()
@@ -206,9 +227,7 @@ def main():
         plate, registration = register(p0, donor)
         print(f"{name}: scale percent delta, x, y = {registration}")
         if name == "read_down_shift":
-            # Keep the painted page scan to 2–3 native pixels. Move the complete
-            # donor together before replacing all protected pixels with P0.
-            plate = ImageChops.offset(plate, -3, 2)
+            plate = align_page_scan(plate)
         native = Image.composite(plate, p0, mask)
         assert_fixed(p0, native, fixed)
         assert_fixed(p0, native, protected)
