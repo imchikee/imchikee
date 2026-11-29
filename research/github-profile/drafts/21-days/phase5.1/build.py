@@ -69,19 +69,16 @@ def polygon(points):
 
 def pose_masks():
     silhouette = polygon(HAMSTER)
-    # Preserve every original background pixel outside the traced silhouette,
-    # including the title, blackboard and chalk. Protect the overlapping books
-    # independently so the actor never paints over the visible page edge.
-    protected = ImageChops.invert(silhouette.filter(ImageFilter.MinFilter(7)))
+    # Expand the active matte slightly into the plain chalkboard margin around
+    # the cap, ears, and cheeks so every moved head pose stays 100% opaque with
+    # zero ghosting of P0's original silhouette, while keeping chalk, wormhole,
+    # title, and overlapping books strictly locked to P0.
+    expanded = silhouette.filter(ImageFilter.MaxFilter(17))
+    soft_edge = expanded.filter(ImageFilter.GaussianBlur(2.5))
+    outer_fixed = ImageChops.invert(expanded.filter(ImageFilter.MaxFilter(15)))
+    protected = outer_fixed
     for contour in (BOOK, LEFT_STACK, RIGHT_STACK):
         protected = ImageChops.lighter(protected, polygon(contour))
-    inset = silhouette.filter(ImageFilter.MinFilter(9))
-    soft_edge = inset.filter(ImageFilter.GaussianBlur(4))
-    # Keep the small crown button anchored to the chalkboard-side silhouette.
-    # The fabric and brim below it still follow the hand-drawn head pitch.
-    crown = Image.new("L", (1, SIZE[1]))
-    crown.putdata([max(0, min(255, round((y - 241) * 255 / 22))) for y in range(SIZE[1])])
-    soft_edge = ImageChops.multiply(soft_edge, crown.resize(SIZE))
     return ImageChops.multiply(soft_edge, ImageChops.invert(protected)), protected
 
 
@@ -187,11 +184,6 @@ def main():
     mask, protected = pose_masks()
     base_display = display(p0)
     protected_display = display(protected, Image.Resampling.NEAREST)
-    # The upturned head exposes less of the far ear in the painted crop.
-    # Keep its outside rim from P0 to avoid revealing a second ear outline.
-    far_ear_rim = polygon([(646, 238), (750, 238), (750, 368), (658, 368),
-                           (637, 330), (633, 309), (636, 273)])
-    far_ear_fade = ImageChops.invert(far_ear_rim.filter(ImageFilter.GaussianBlur(6)))
     natives = {"original": p0, "settle": p0}
     rendered = {"original": base_display, "settle": base_display}
     for name in MOMENTS.values():
@@ -200,9 +192,8 @@ def main():
         donor = load_rgb(ROOT / "source" / f"{name}.png")
         plate, registration = register(p0, donor)
         print(f"{name}: scale percent delta, x, y = {registration}")
-        pose_mask = ImageChops.multiply(mask, far_ear_fade) if name == "look_up" else mask
-        native = Image.composite(plate, p0, pose_mask)
-        fixed = pose_mask.point(lambda value: 0 if value else 255)
+        native = Image.composite(plate, p0, mask)
+        fixed = mask.point(lambda value: 0 if value else 255)
         fixed_display = display(fixed, Image.Resampling.NEAREST)
         assert_fixed(p0, native, fixed)
         assert_fixed(p0, native, protected)
