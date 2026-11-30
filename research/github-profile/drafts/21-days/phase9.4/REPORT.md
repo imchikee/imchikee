@@ -20,24 +20,27 @@
 
 ## 原件与合成
 
-Phase 9.3 的九张源图逐字节保留，八个既有姿势在原生和显示尺寸均逐像素一致。`CROSSING` 使用 `6d9e113` 的原始坐标。四张过渡源图保存在 `source/`，均由内置 ImageGen 的 `precise-object-edit` 工作流绘制。每次编辑输入两张原生关键帧，各自经 Lanczos 放大到 1544 × 1488。起跳和落座两张替换源图为 ImageGen 输出的逐字节副本。
+Phase 9.3 的九张源图逐字节保留，八个既有姿势在原生和显示尺寸均逐像素一致。`CROSSING` 使用 `6d9e113` 的原始坐标。四张过渡源图保存在 `source/`，均由内置 ImageGen 的 `precise-object-edit` 工作流绘制。各次编辑均以两张原生关键帧为基准，分别经 Lanczos 放大到 1544 × 1488。滑落、起跳和落座三张替换源图为 ImageGen 输出的逐字节副本。
 
 | 过渡源图 | 参考帧（主编辑目标、动作参考） | 源图 SHA-256 |
 | --- | --- | --- |
 | `B_poke_reach.png` | Phase 9.3 的 000、022 | `a3b24ca0f15091eb33456b88b7e4e189a7a9ddf59bf72b4d81455c19fc20c92e` |
-| `B_ko_sliding.png` | Phase 9.3 的 046、064 | `cf5ae1b9d9561981d1d556e275655b63967f19a238288938588934a58856c9bb` |
+| `B_ko_sliding.png` | Phase 9.4 的 `041-A_ko_dizzy`、`060-A_ko_fall_out` | `c8658830b87ed71baac4158ca6c68e3b58bf3a595809f6e2f0f5e17575dd2d93` |
 | `B_hop_launch.png` | Phase 9.4 的 `073-A_step_takeover`、`060-A_ko_fall_out` | `c6642d42ea2881edb11aec97afcadb18199dcd53369aa7cf2ae197c97e817bee` |
 | `B_hop_land.png` | Phase 9.4 的 `084-A_settle_grab`、`073-A_step_takeover` | `9445b303d8731bea5131283b3d5e96d14199cae55075cb7997b119fb8473cc6f` |
 
-通过 Pillow `Image.composite` 和空间蒙版合成，复用 `UNHELD_BOOK` 恢复书页和封面。滑落帧的前景画层上移 7 个原生像素配准，使两只叉眼露在固定书页上方。起跳画层在角色蒙版内左移 9、下移 5 个原生像素，以画中鼻尖为参照，落在比 073 约右 20、下 12 像素的位置。落座在书角的两个小范围内保留前爪与书页的接触。起跳和落座的合成蒙版以外使用 `E_duck_gone` 底图。
+通过 Pillow `Image.composite` 和空间蒙版合成，复用 `UNHELD_BOOK` 恢复书页和封面。滑落帧用 `SLIDING` 合成一张完整重绘的源图，再用 `UNHELD_BOOK` 复用原书。起跳画层在角色蒙版内左移 9、下移 5 个原生像素，以画中鼻尖为参照，落在比 073 约右 20、下 12 像素的位置。落座在书角的两个小范围内保留前爪与书页的接触。起跳和落座的合成蒙版以外使用 `E_duck_gone` 底图。
 
 ## 验证
+
+- 以 386 × 372 原生尺寸并排检查 041 → 054 → 060。054 的前景仓鼠维持宽脸颊和帽耳尺度，向左侧倾倒并露出两只完整叉眼。后方仓鼠圆身向左下倾，帽顶约在 y=100。固定书页上方露出蓝灰椅背，书左侧无残留色块。
+- 与本次替换前的 `bd0b5cf` 逐帧对比，只有第 054–059 帧的 RGB 变化。其余 11 张源图及对应原生关键帧逐字节一致。
 
 - 以 386 × 372 原生尺寸并排检查 060 → 068 → 073 和 079 → 084 → 093。068 的两只粉色后脚完整可见，脸颊、纽扣眼间距、帽型和紧凑轮廓与 073 连贯。079 的脸颊约 180 像素宽，帽顶比 084 高约 10 像素，短前爪接触书的外上角，后脚藏于椅背和桌后。由于 084 的着力点在书的两侧，触及上角需要将前爪抬高约 40–45 像素。
 - 灯和笔筒、书堆、桌面和固定边界在 386 × 372、534 × 485 下均为 0 像素差异。起跳、腾空和落座逐帧查看墙面，两种尺寸均验证蒙版外的墙面与 `E_duck_gone` 像素一致。
 - `loop.png` 为 534 × 485，204 帧、每帧精确 1/30 秒、`loop=0`。逐帧解码 RGB 与渲染逐字节一致。片内依时间正向播放，最后一帧保持独坐；仅在下一轮开始时回到读书准备。
 - `preview.mp4` 由 `libx264 -crf 16 -pix_fmt yuv444p -movflags +faststart` 编码。FFprobe 验证 H.264、yuv444p、534 × 485、30 fps、204 帧、6.800 秒，且 `moov` 位于 `mdat` 之前。
-- Chrome 158.0.8127.36 以 534 × 485、DPR 1 本地实播 14.5 秒。214 张截图的 RGB 与对应帧完全一致，覆盖 12 个姿势和两轮完整正向播放。
+- Chrome 158.0.8127.36 以 534 × 485、DPR 1 本地实播 14.5 秒。208 张截图的 RGB 与对应帧完全一致，覆盖 12 个姿势和 2 轮完整正向播放。
 - 和替换前的 Phase 9.4（`cebf6e8`）逐帧对比，204 帧中只有 068–072、079–083 的 RGB 变化，其余源图和关键帧文件逐字节一致。
 - 运行 `python build.py` 可重建 12 张原生姿势、单独的第 203 帧、4 × 3 关键帧图、APNG 和 MP4。
 
@@ -51,8 +54,10 @@ Use case: precise-object-edit. Asset type: Act 9 hand-painted animation in-betwe
 
 ### `B_ko_sliding`
 
+内置 ImageGen 原件 `exec-4a5dfcc2-e529-4503-96f1-07925b33f176.png`。主编辑目标与下一帧参考分别为 041 和 060 的 4× Lanczos 副本（1544 × 1488）。最后一轮另用两张内置 ImageGen 试稿辅助取位，`exec-3433aa47-62ab-4532-b3ac-61ef41a314c6.png` 提供前景姿势，`exec-ae53217c-5fe0-45b2-90e7-a20b482a9bea.png` 提供后方帽顶高度。
+
 ```text
-Use case: precise-object-edit. Use Image 1 as the actual editing canvas, keep its exact perspective and full panel; Image 2 is only the later endpoint. Draw the first reader partially slid off the seat behind the left side of the fixed book, still showing two fully intact clearly legible dark brown X eyes ABOVE the top edge of the left book pages. Tilt the head the other way if needed so NEITHER X is covered. The cap top is around half the canvas height (native y186), cap and pink ears and two orbiting yellow dizzy stars move only 20 native pixels down and 5 left from Image 1. Tuck lower muzzle and both forepaws behind fixed book/chair. Keep the exact original blue C++ book registered to Image 1, with the right half of the blue-grey chair appearing empty. Rear hamster stays tall and leans toward the left by only a half-ear width, raising two empty pink paws in front. Do not move the rear hamster into the final position of Image 2, just start his lean. Preserve exact title, fixed lamp, desk, book pile, original proportions and warm colored-pencil grain. No added objects. One crisp full panel.
+Use case: precise-object-edit. Make one coherent hand-painted colored-pencil animation midpoint on Image 1 (041), which is the exact scene canvas. Image 2 (060) is the next pose. Image 3 is a nearly finished midpoint study: keep its tipped FRONT hamster with NO visible nose or mouth, keep both fully legible X eyes, two stars, both large ears, the bare wall beside the book, and the visible empty chair. Do not use the front pose from the original. It is essential that both X eyes remain fully visible and absolutely no nose, mouth or paws show in the finished foreground. Image 4 is only an elevation guide for the REAR hamster: the finished rear green cap button must be painted at the same height as the one in Image 4 (27.8% of panel height, about native y103–104). Ignore every other feature of Image 4. Preserve Image 3’s warm pencil grit, wide cheek and full cap sizes, organic round plump rear body, eyes without white sclera, and pink bent paws that have started reaching. Make the rear lean slight and natural. Keep the exact crop, precise original stationary blue “C++” book, wall sketches, title, desk, lamp, cup, notebook, right pile and shelf from Image 1. No added motion marks, guide lines, visible foreground muzzle, or doubled paper edges.
 ```
 
 ### `B_hop_launch`

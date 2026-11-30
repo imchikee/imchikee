@@ -112,15 +112,6 @@ SLIDING = [
     (36, 183), (50, 146), (77, 135), (131, 129), (165, 135),
     (181, 121), *ACTORS[8:29], (82, 333), (37, 329),
 ]
-SLIDING_READER = [
-    (118, 161), (137, 165), (153, 176), (166, 178), (173, 189), (169, 206),
-    (171, 217), (183, 227), (199, 240), (213, 256), (220, 266),
-    (150, 266), (120, 260), (88, 254), (58, 253), (45, 255),
-    (40, 248), (47, 234), (61, 217), (56, 203), (62, 185),
-    (77, 180), (89, 182), (96, 169),
-]
-SLIDING_WALL_TOP = [(36, 130), (186, 130), (184, 214), (36, 214)]
-SLIDING_WALL_BOT = [(36, 214), (110, 214), (72, 326), (36, 326)]
 LAUNCH = [
     (40, 192), (65, 184), (85, 168), (96, 151), (124, 148),
     (137, 134), (157, 131), (174, 128), (195, 120), (224, 121),
@@ -425,34 +416,6 @@ def compose():
             plate = Image.composite(shifted, plate, feather(polygon(LAUNCH_ACTOR), 3, 2))
         base = natives[background]
         native = Image.composite(plate, base, matte)
-        if name == "B_ko_sliding":
-            # Keep the exact undeformed dizzy hamster + spinning stars from
-            # A_ko_dizzy sliding smoothly down-left behind the unheld C++ book
-            # over the clean wall and B_ko_sliding's rear hamster + empty chair.
-            wall_top = ImageChops.darker(matte, feather(polygon(SLIDING_WALL_TOP), 3, 2))
-            wall_bot = ImageChops.darker(matte, feather(polygon(SLIDING_WALL_BOT), 3, 2))
-            native = Image.composite(natives["A_ko_fall_out"], native, wall_top)
-            native = Image.composite(natives["A_step_takeover"], native, wall_bot)
-            dx, dy = -12, 16
-            p41 = natives["A_ko_dizzy"]
-            shifted_ham = Image.new("RGB", SIZE)
-            shifted_ham.paste(p41, (dx, dy))
-            ham_mask = Image.new("L", SIZE)
-            ham_mask.paste(feather(polygon(SLIDING_READER), 3, 1.5), (dx, dy))
-            ham_mask = ImageChops.darker(matte, ham_mask)
-            native = Image.composite(shifted_ham, native, ham_mask)
-            star_diff = ImageChops.difference(p41, natives["A_ko_fall_out"]).convert("L")
-            star_matte = Image.new("L", SIZE)
-            for sy in range(126, 175):
-                for sx in range(74, 178):
-                    val = star_diff.getpixel((sx, sy))
-                    if val > 22:
-                        star_matte.putpixel((sx, sy), min(255, int((val - 22) * 5)))
-            star_matte = star_matte.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
-            shifted_stars = Image.new("L", SIZE)
-            shifted_stars.paste(star_matte, (dx, dy))
-            shifted_stars = ImageChops.darker(matte, shifted_stars)
-            native = Image.composite(shifted_ham, native, shifted_stars)
         if name in {"B_ko_sliding", "B_hop_launch", "B_hop_land"}:
             book_mask = unheld_book_mask
             if name == "B_hop_land":
