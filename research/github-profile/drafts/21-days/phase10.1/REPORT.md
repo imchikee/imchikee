@@ -49,4 +49,7 @@
 
 ## 当前状态
 
-整页九幕连续预览与零 JS WebP 动图已构建并验证通过，**待用户视觉验收主页效果**；在用户明确授权发布前，不替换根目录 `README.md` 与 `assets/`，不合入 `main`。
+2026-12-01 用户已确认整体九幕播放效果无大问题（部分微细节留待后续打磨），并决定**弃用浅色预览与浅色首屏**：
+- 已移除 `preview-light.html`、`github/preview-light.html`、`github/assets/hero-light.*`、`github/assets/hero-mobile-light.*` 及旧 9 帧静态 `hero-*.gif`；
+- [index.html](../index.html) 与 [github/index.html](../github/index.html) 默认均为深色方案，[github/README.md](../github/README.md) 统一使用 `hero-dark.webp`（桌面 `4.37 MB`）与 `hero-mobile-dark.webp`（移动 `3.52 MB`）。
+- 根目录正式 `README.md`、`assets/` 与 `main` 分支保持未改动，待用户明确授权上线发布时再同步最新 `origin/main` 贡献蛇并替换发布。

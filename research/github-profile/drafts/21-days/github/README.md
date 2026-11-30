@@ -1,12 +1,8 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-dark-still.png" />
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-light-still.png" />
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-dark-still.png" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-light-still.png" />
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark.webp" />
-  <source media="(max-width: 600px)" srcset="./assets/hero-mobile-light.webp" />
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.webp" />
-  <img src="./assets/hero-light.webp" width="100%" alt="Hi, I’m Chikee. Software, close to the system. Still learning. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-dark-still.png" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-dark-still.png" />
+  <source media="(max-width: 600px)" srcset="./assets/hero-mobile-dark.webp" />
+  <img src="./assets/hero-dark.webp" width="100%" alt="Hi, I’m Chikee. Software, close to the system. Still learning. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
 </picture>
 <p><sub>Story adapted from <a href="https://abstrusegoose.com/249">Abstruse Goose #249</a>.</sub></p>
 

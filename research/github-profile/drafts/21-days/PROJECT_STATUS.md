@@ -19,7 +19,7 @@
 
 ## 九幕当前状态
 
-整页播放器总时长 **39.90 秒**，统一采用 **`534 × 485`** 纯彩绘满幅舞台（桌面实际显示 `528 × 479.55` CSS px，移动端 `317 × 287.91` CSS px）。**全部第 1–9 幕均为 Canvas 实时连续动作**，备用 SVG 仅在加载中或异常时兜底。[整页预览](index.html) · [浅色预览](preview-light.html) · [深色预览](preview-dark.html) · [零 JS README 预览](github/index.html) · [时间轴源码](story.js)
+整页播放器总时长 **39.90 秒**，统一采用 **`534 × 485`** 纯彩绘满幅舞台（桌面实际显示 `528 × 479.55` CSS px，移动端 `317 × 287.91` CSS px）。**全部第 1–9 幕均为 Canvas 实时连续动作**，备用 SVG 仅在加载中或异常时兜底；按用户 2026-12-01 决策，已移除浅色预览，默认统一采用深色方案。[整页预览（深色）](index.html) · [深色预览](preview-dark.html) · [零 JS README 预览（深色）](github/index.html) · [时间轴源码](story.js)
 
 | 幕 | 标题 | 全局时间窗 | 时长 | 当前实现 | 验收与采用状态 |
 | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@
 
 ## 整页整合与下一阶段入口（Phase 10.1）
 
-- **整页整合状态**：第 1–9 幕已全部接入 [index.html](index.html) / [preview-light.html](preview-light.html) / [preview-dark.html](preview-dark.html)（39.90 s 连续动作），同步在 [github/](github/) 导出零 JS 依赖的 39.90 s 九幕连续 WebP 首屏横幅（`3.5–4.4 MB`），**待用户验收整页 GitHub 主页视觉效果**（见 [phase10.1/REPORT.md](phase10.1/REPORT.md)）。
+- **整页整合状态**：第 1–9 幕已全部接入 [index.html](index.html) / [preview-dark.html](preview-dark.html)（39.90 s 连续动作，默认深色方案），同步在 [github/](github/) 导出零 JS 依赖的 39.90 s 深色九幕连续 WebP 首屏横幅（桌面 `4.37 MB`、移动 `3.52 MB`）；用户已确认整体播放效果满意、部分微细节留待后续迭代打磨（见 [phase10.1/REPORT.md](phase10.1/REPORT.md)）。
 - **发布边界**：根目录 `README.md`、`assets/` 与 `main` 分支均保持未改动；用户验收主页效果并明确授权发布后，再同步最新 `origin/main` 贡献蛇并发布。
 
 ## 当前运行架构与素材入口
