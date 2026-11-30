@@ -176,9 +176,9 @@ TRACK = (
     (0, "A_sneak"), (18, "B_poke_reach"), (23, "P0"), (41, "A_ko_dizzy"),
     (54, "B_ko_sliding"), (60, "A_ko_fall_out"), (68, "B_hop_launch"),
     (73, "A_step_takeover"), (79, "B_hop_land"), (84, "A_settle_grab"),
-    (93, "E_seated_proud"), (129, "E_seated_blink"), (137, "E_seated_proud"),
+    (93, "E_seated_proud"), (141, "E_seated_blink"),
 )
-MOMENTS = TRACK[:-1]
+MOMENTS = TRACK
 
 
 def load_rgb(path):
@@ -461,18 +461,18 @@ def main():
     assert len(MOMENTS) == 12
     assert frames[23].tobytes() == display(natives["P0"]).tobytes()
     assert frames[0] is rendered["A_sneak"]
-    assert frames[-1] is rendered["E_seated_proud"]
+    assert frames[-1] is rendered["E_seated_blink"]
 
     native_dir = ROOT / "keyframes"
     native_dir.mkdir(exist_ok=True)
-    for index, name in (*MOMENTS, (203, "E_seated_proud")):
+    for index, name in (*MOMENTS, (203, "E_seated_blink")):
         natives[name].save(native_dir / f"{index:03}-{name}.png", optimize=True)
 
     export(frames)
     verify_apng(frames)
     verify_mp4()
     sheet(ROOT / "key-moments.jpg", [
-        (f"093-128, 137-203 | {name}" if index == 93 else
+        (f"141-203 | {index / FPS:.2f}-6.80 s | {name}" if index == 141 else
          f"{index:03} | {index / FPS:.2f} s | {name}", rendered[name])
         for index, name in MOMENTS
     ], columns=4)
