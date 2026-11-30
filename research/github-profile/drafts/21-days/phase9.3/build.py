@@ -55,11 +55,15 @@ RETRACTED_PROP = [
     (226, 203), (254, 200), (279, 188), (320, 191), (345, 220),
     (338, 247), (318, 255), (279, 251), (259, 260), (235, 250),
 ]
-# The crossing has already uncovered the shelf. Keep the restored Phase 9.1
-# wall and shelf right of the painted motion curves.
+# The crossing has already uncovered the shelf. Cover the full left seated
+# silhouette so none of E_duck_gone's reader or puff leaks through, while
+# hugging the hopping hamster, motion curves, hind feet, and chair on the
+# top-right and bottom-right so the surrounding restored wall stays uniform.
 CROSSING = [
-    (35, 71), (289, 71), (306, 141), (316, 177), (313, 205), (308, 237),
-    (305, 280), (296, 350), (35, 350),
+    (35, 165), (95, 145), (108, 122), (132, 116), (162, 112),
+    (204, 112), (236, 128), (262, 136), (290, 152), (304, 178),
+    (302, 202), (301, 226), (293, 250), (268, 256), (266, 266),
+    (277, 282), (279, 328), (222, 344), (35, 344),
 ]
 # The hopping hamster's left ear rises above the original action sweep.
 CROSSING_EAR = [(102, 141), (104, 113), (153, 113), (170, 131), (166, 145)]
