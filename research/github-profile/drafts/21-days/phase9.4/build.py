@@ -118,19 +118,33 @@ SLIDING_READER = [
     (128, 269), (100, 259), (76, 256), (50, 259), (37, 273),
 ]
 LAUNCH = [
-    (39, 192), (77, 180), (88, 150), (119, 145), (133, 134),
-    (168, 133), (186, 122), (220, 118), (239, 124), (252, 145),
-    (265, 153), (272, 164), (297, 165), (314, 176), (322, 194),
-    (327, 223), (332, 242), (320, 265), (306, 288), (279, 289),
-    (279, 325), (245, 338), (128, 345), (39, 331),
+    (40, 192), (65, 184), (85, 168), (96, 151), (124, 148),
+    (137, 134), (157, 131), (174, 128), (195, 120), (224, 121),
+    (240, 150), (265, 150), (282, 156), (308, 171), (317, 198),
+    (315, 243), (309, 266), (291, 275), (281, 282), (284, 323),
+    (245, 337), (128, 343), (39, 330),
+]
+LAUNCH_ACTOR = [
+    (78, 226), (104, 213), (112, 194), (131, 171), (138, 138),
+    (152, 127), (177, 127), (200, 117), (230, 117), (254, 143),
+    (270, 148), (286, 150), (308, 157), (325, 187), (325, 230),
+    (321, 247), (313, 263), (302, 269), (260, 264), (229, 265),
+    (185, 259), (162, 262), (136, 263), (126, 249), (92, 249),
+    (79, 245),
 ]
 LANDING = [
-    (50, 182), (87, 167), (96, 148), (117, 144), (127, 129),
-    (155, 117), (196, 119), (222, 143), (244, 155), (250, 176),
-    (246, 205), (255, 238), (274, 250), (279, 322), (245, 332),
-    (205, 334), (154, 340), (83, 335), (42, 327), (42, 249),
-    (55, 218), (51, 210),
+    (49, 183), (83, 167), (96, 146), (121, 139), (139, 133),
+    (168, 126), (198, 125), (220, 146), (240, 154), (251, 174),
+    (244, 203), (255, 220), (257, 263), (280, 275), (287, 321),
+    (245, 333), (155, 340), (79, 335), (42, 327), (42, 248),
+    (53, 219),
 ]
+LANDING_PAW_TIPS = (
+    [(49, 251), (53, 246), (67, 246), (75, 252), (75, 259),
+     (68, 265), (60, 268), (53, 266), (49, 260)],
+    [(199, 258), (203, 252), (218, 250), (229, 256), (229, 267),
+     (224, 273), (213, 274), (204, 270), (200, 265)],
+)
 LANDING_DESK_EDGE = [(38, 281), (49, 280), (65, 323), (57, 329), (36, 328)]
 
 # Hard holdouts. Keep the lamp housing, its pool edge at far left, and
@@ -400,6 +414,11 @@ def compose():
         matte = ImageChops.darker(matte, editable)
         plate, registration, cost = register(p0, load_rgb(SOURCE / f"{name}.png"))
         print(f"{name} | scale delta %, x, y = {registration} | edge cost {cost:.3f}")
+        if name == "B_hop_launch":
+            # Align the painted launch beat without moving the room and chair.
+            shifted = Image.new("RGB", SIZE)
+            shifted.paste(plate, (-9, 5))
+            plate = Image.composite(shifted, plate, feather(polygon(LAUNCH_ACTOR), 3, 2))
         base = natives[background]
         native = Image.composite(plate, base, matte)
         if name == "B_ko_sliding":
@@ -414,11 +433,19 @@ def compose():
             if name == "B_hop_land":
                 desk_edge = ImageChops.darker(editable, feather(polygon(LANDING_DESK_EDGE), 3, 2))
                 book_mask = ImageChops.lighter(book_mask, desk_edge)
+                for tip in LANDING_PAW_TIPS:
+                    book_mask = ImageChops.subtract(book_mask, feather(polygon(tip), 3, 1))
             native = Image.composite(natives["A_step_takeover"], native, book_mask)
             matte = ImageChops.lighter(matte, book_mask)
         assert_fixed(base, native, fixed_pixels(matte))
         natives[name] = native
-        rendered[name] = finish_pose(p0, base_display, native, editable, holdouts)
+        frame = finish_pose(p0, base_display, native, editable, holdouts)
+        if name in {"B_hop_launch", "B_hop_land"}:
+            fixed_display = display(fixed_pixels(matte), Image.Resampling.NEAREST)
+            frame = Image.composite(rendered[background], frame, fixed_display)
+            assert_fixed(rendered[background], frame, fixed_display)
+            assert_fixed(base_display, frame, display(holdouts, Image.Resampling.NEAREST))
+        rendered[name] = frame
 
     # Keep the wall outside the crossing and new hop silhouettes on the
     # same restored plate in all three frames.
