@@ -47,9 +47,14 @@
   - 交互预览页：[index.html](../index.html) · [preview-light.html](../preview-light.html) · [preview-dark.html](../preview-dark.html)
   - 零 JS README 动图预览页：[github/index.html](../github/index.html) · [github/preview-light.html](../github/preview-light.html) · [github/preview-dark.html](../github/preview-dark.html)
 
-## 当前状态
+## 当前状态（纯矢量 SVG 首屏升级）
 
-2026-12-01 用户已确认整体九幕播放效果无大问题（部分微细节留待后续打磨），并决定**弃用浅色预览与浅色首屏**：
-- 已移除 `preview-light.html`、`github/preview-light.html`、`github/assets/hero-light.*`、`github/assets/hero-mobile-light.*` 及旧 9 帧静态 `hero-*.gif`；
-- [index.html](../index.html) 与 [github/index.html](../github/index.html) 默认均为深色方案，[github/README.md](../github/README.md) 统一使用 `hero-dark.webp`（桌面 `4.37 MB`）与 `hero-mobile-dark.webp`（移动 `3.52 MB`）。
-- 根目录正式 `README.md`、`assets/` 与 `main` 分支保持未改动，待用户明确授权上线发布时再同步最新 `origin/main` 贡献蛇并替换发布。
+2026-12-01 按用户审阅意见完成三项最终打磨，并在本地 Chrome 2× 高分屏下实测通过（桌面深色、浅色访客模拟、移动深色）：
+1. **首屏升级为纯矢量圆角 SVG + 内嵌 39.90 秒九幕动画 WebP**（[build_svg_hero.py](build_svg_hero.py)）：
+   - [hero-dark.svg](../github/assets/hero-dark.svg)（`900 × 495`，`4.40 MB`，`q=74`，`rx=12` 圆角卡片，SHA256 `c60b66f908fa…`）
+   - [hero-mobile-dark.svg](../github/assets/hero-mobile-dark.svg)（`448 × 652`，`4.16 MB`，`q=78`，`rx=12` 圆角卡片，SHA256 `8d8a5ed12f3b…`）
+   - 降级静图：[hero-dark-still.svg](../github/assets/hero-dark-still.svg)（`78.3 KB`）· [hero-mobile-dark-still.svg](../github/assets/hero-mobile-dark-still.svg)（`64.2 KB`）
+   - 已清理旧的位图 `hero-*.webp`、`hero-*-still.png`、`hero-card*` 冗余文件；左侧文字在高分屏下纯矢量锐利，浅色访客视角自动呈现圆角深色卡片（见 [浅色访客实测图](profile-github-light-visitor.png) · [桌面深色整页](profile-github-desktop-dark.png) · [移动深色整页](profile-github-mobile-dark.png)）。
+2. **首屏下方彻底留白 + 自包含九格漫画收进页底折叠块**：
+   - 去掉首屏下方的独立出处小字；在页底 `<details>About those 21 days…</details>` 中收纳原作致谢与 `Read the comic`，指向自包含高清九格图 [comic-21-days.webp](../github/assets/comic-21-days.webp)（`1254 × 1254`，`669.8 KB`，SHA256 `5e523a5f3567…`，已合并第 5–6 格修订与第 8 格修耳版）。
+3. **下一步（上线前零风险实测）**：先推送至 `work/profile-development`，直接在 GitHub 网页查看开发分支的 `github/README.md` 实测 `hero-dark.svg` 内嵌动图播放与 `Read the comic` 跳转；验证通过后再同步最新 `origin/main` 贡献蛇并发布到根目录 `README.md`。

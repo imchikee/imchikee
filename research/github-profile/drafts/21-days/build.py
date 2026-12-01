@@ -2,6 +2,8 @@
 from pathlib import Path
 import shutil
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT.parent / 'personal-corner'
 STORY = '../../cpp-humor/storyboards/21-days/'
@@ -63,10 +65,10 @@ def build_reading_shot():
 
 
 DARK_HERO_PICTURE = '''<picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-dark-still.png" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-dark-still.png" />
-  <source media="(max-width: 600px)" srcset="./assets/hero-mobile-dark.webp" />
-  <img src="./assets/hero-dark.webp" width="100%" alt="Hi, I’m Chikee. Software, close to the system. Still learning. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-dark-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-dark-still.svg" />
+  <source media="(max-width: 600px)" srcset="./assets/hero-mobile-dark.svg" />
+  <img src="./assets/hero-dark.svg" width="100%" alt="Hi, I’m Chikee. Software, close to the system. Still learning. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
 </picture>'''
 
 
@@ -94,6 +96,25 @@ def build():
     build_github()
 
 
+def build_comic_sheet(assets: Path):
+    """Flatten the 9-panel comic (with aged Panels 5-6 and fixed Act 8 ear) into a single self-contained WebP."""
+    story_dir = ROOT / STORY
+    sheet = Image.open(story_dir / 'hamster-storyboard-v1.png').convert('RGB')
+    aged = Image.open(story_dir / 'hamster-aged-panels-v2.png').convert('RGB')
+    p5 = aged.crop((15, 0, 15 + 938, 845)).resize((392, 356), Image.Resampling.LANCZOS)
+    p6 = aged.crop((961, 0, 961 + 901, 845)).resize((396, 356), Image.Resampling.LANCZOS)
+    sheet.paste(p5, (430, 443))
+    sheet.paste(p6, (842, 443))
+    act8_fixed = ROOT / 'phase8.3/keyframes/000-H_start_fixed.png'
+    if act8_fixed.is_file():
+        p8 = Image.open(act8_fixed).convert('RGB')
+        assert p8.size == (382, 372), p8.size
+        sheet.paste(p8, (435, 827))
+    out = assets / 'comic-21-days.webp'
+    sheet.save(out, format='WEBP', quality=92, method=6)
+    print(f'Built {out.name} ({sheet.size[0]}x{sheet.size[1]}, {out.stat().st_size / 1024:.1f} KB)')
+
+
 def build_github():
     target = ROOT / 'github'
     assets = target / 'assets'
@@ -101,11 +122,15 @@ def build_github():
     for source in (SOURCE / 'assets').iterdir():
         if source.is_file() and (source.name.startswith(('tools-', 'workbench-', 'contributions')) or source.name in ['avatar.png', 'DEVICON-LICENSE']):
             shutil.copyfile(source, assets / source.name)
+    build_comic_sheet(assets)
     readme = (SOURCE / 'README.md').read_text()
     start = readme.index('<picture>')
     end = readme.index('</picture>', start) + len('</picture>')
-    readme = readme[:start] + DARK_HERO_PICTURE + '\n<p><sub>Story adapted from <a href="https://abstrusegoose.com/249">Abstruse Goose #249</a>.</sub></p>' + readme[end:]
-    readme = readme.replace('About that C++ book…', 'About those 21 days…').replace('The book is winning this round.', 'The syllabus took a few unexpected turns.')
+    readme = readme[:start] + DARK_HERO_PICTURE + readme[end:]
+    readme = readme.replace('About that C++ book…', 'About those 21 days…').replace(
+        'The book is winning this round.',
+        'The syllabus took a few unexpected turns. Story adapted from <a href="https://abstrusegoose.com/249">Abstruse Goose #249</a> · <a href="./assets/comic-21-days.webp">Read the comic</a>.',
+    )
     (target / 'README.md').write_text(readme)
     page = (SOURCE / 'preview-dark.html').read_text()
     start = page.index('<article class="markdown-body">') + len('<article class="markdown-body">')

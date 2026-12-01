@@ -1,10 +1,9 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-dark-still.png" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-dark-still.png" />
-  <source media="(max-width: 600px)" srcset="./assets/hero-mobile-dark.webp" />
-  <img src="./assets/hero-dark.webp" width="100%" alt="Hi, I’m Chikee. Software, close to the system. Still learning. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-dark-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-dark-still.svg" />
+  <source media="(max-width: 600px)" srcset="./assets/hero-mobile-dark.svg" />
+  <img src="./assets/hero-dark.svg" width="100%" alt="Hi, I’m Chikee. Software, close to the system. Still learning. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
 </picture>
-<p><sub>Story adapted from <a href="https://abstrusegoose.com/249">Abstruse Goose #249</a>.</sub></p>
 
 <h3>Where the pieces meet</h3>
 
@@ -41,5 +40,5 @@
 
 <details>
 <summary>About those 21 days…</summary>
-<p>The syllabus took a few unexpected turns.</p>
+<p>The syllabus took a few unexpected turns. Story adapted from <a href="https://abstrusegoose.com/249">Abstruse Goose #249</a> · <a href="./assets/comic-21-days.webp">Read the comic</a>.</p>
 </details>
