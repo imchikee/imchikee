@@ -1,14 +1,9 @@
 # Profile visuals
 
-- The banner, engineering/interests cards, and Shell terminal icon are original SVG artwork for this profile.
-- The animated introduction is generated with [DenverCoder1/readme-typing-svg](https://github.com/DenverCoder1/readme-typing-svg).
-- The small technology icons are from [Devicon](https://github.com/devicons/devicon), used with visible text labels. A copy of the upstream license is in [`assets/icons/DEVICON-LICENSE`](assets/icons/DEVICON-LICENSE).
-- The contribution animation is generated with [Platane/snk](https://github.com/Platane/snk) from this account's GitHub contribution graph.
-
-The typing SVG is stored in this repository. To regenerate it:
-
-```sh
-curl --fail --location 'https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&duration=2800&pause=1400&color=82DDC5&center=true&vCenter=true&width=520&height=46&lines=Systems+software+%26+architecture;C%2FC%2B%2B+%C2%B7+Linux%2FQNX;Linux+%26+developer+tools' --output assets/typing.svg
-```
-
-The contribution animation updates daily through GitHub Actions and can also be regenerated with the workflow's manual trigger.
+- The animated hero SVGs (`assets/hero-*.svg`), tools cards (`assets/tools-*.svg`), workbench cards (`assets/workbench-*.svg`), and nine-panel comic (`assets/comic-21-days.webp`) were storyboarded and animated end-to-end with AI agents for this profile.
+- The nine-act story is adapted from [Abstruse Goose #249](https://web.archive.org/web/20221231205336/https://abstrusegoose.com/249) (*How to Teach Yourself Programming*). Full production notes and intermediate drafts are archived on the `work/profile-development` branch.
+- Embedded technology icons in `assets/tools-*.svg`:
+  - C, C++, Python, Linux, CMake, Bazel, and Git icons are from [Devicon](https://github.com/devicons/devicon) (license copy in [`assets/DEVICON-LICENSE`](assets/DEVICON-LICENSE)).
+  - The Conan icon is from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0 1.0).
+  - The Shell terminal and QNX microchip icons are original SVG artwork for this profile.
+- The contribution animations (`assets/contributions.svg` and `assets/contributions-dark.svg`) are generated daily via GitHub Actions with [Platane/snk](https://github.com/Platane/snk).
