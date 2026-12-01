@@ -44,5 +44,5 @@
 
 <details>
 <summary>About those 21 days…</summary>
-<p>The syllabus took a few unexpected turns. Story adapted from <a href="https://abstrusegoose.com/249">Abstruse Goose #249</a> · <a href="./assets/comic-21-days.webp">Read the comic</a>.</p>
+<p>Animated end-to-end with AI agents. Story adapted from <a href="https://web.archive.org/web/20221231205336/https://abstrusegoose.com/249">Abstruse Goose #249</a> · <a href="./assets/comic-21-days.webp">Read the comic</a>.</p>
 </details>
