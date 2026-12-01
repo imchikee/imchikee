@@ -1,12 +1,7 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark-still.svg" />
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-light-still.svg" />
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/hero-dark-still.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-light-still.svg" />
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="./assets/hero-mobile-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-  <img src="./assets/hero-light.svg" width="100%" alt="Hi, I’m Chikee. Software, close to the system. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.webp" />
+  <img src="./assets/hero-light.webp" width="100%" alt="Hi, I’m Chikee. Software, close to the system. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
 </picture>
 
 <h3>Where the pieces meet</h3>
@@ -16,9 +11,8 @@
 <p>I like the part where the pieces have to fit: the build, the deployment, and what actually happens at runtime.</p>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tools-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="./assets/tools-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tools-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tools-light.svg" />
   <img src="./assets/tools-light.svg" width="100%" alt="Familiar tools: C, C++, Python, Shell; Linux and QNX; CMake, Conan, Bazel and Git." />
 </picture>
 
@@ -28,9 +22,8 @@
 
 <a href="https://github.com/imchikee/utopia">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/workbench-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="./assets/workbench-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/workbench-light.svg" />
   <img src="./assets/workbench-light.svg" width="100%" alt="utopia — my Linux workstation project. Desktop workflows, themes and developer tools. Open the repository." />
 </picture>
 </a>
@@ -39,6 +32,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/contributions.svg" />
   <img src="./assets/contributions.svg" width="100%" alt="My existing animated contribution snake" />
 </picture>
 

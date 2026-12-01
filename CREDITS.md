@@ -1,6 +1,6 @@
 # Profile visuals
 
-- The animated hero SVGs (`assets/hero-*.svg`), tools cards (`assets/tools-*.svg`), workbench cards (`assets/workbench-*.svg`), and nine-panel comic (`assets/comic-21-days.webp`) were storyboarded and animated end-to-end with AI agents for this profile.
+- The animated hero banners (`assets/hero-*.webp`), tools cards (`assets/tools-*.svg`), workbench cards (`assets/workbench-*.svg`), and nine-panel comic (`assets/comic-21-days.webp`) were storyboarded and animated end-to-end with AI agents for this profile.
 - The nine-act story is adapted from [Abstruse Goose #249](https://web.archive.org/web/20221231205336/https://abstrusegoose.com/249) (*How to Teach Yourself Programming*). Full production notes and intermediate drafts are archived on the `work/profile-development` branch.
 - Embedded technology icons in `assets/tools-*.svg`:
   - C, C++, Python, Linux, CMake, Bazel, and Git icons are from [Devicon](https://github.com/devicons/devicon) (license copy in [`assets/DEVICON-LICENSE`](assets/DEVICON-LICENSE)).
