@@ -27,9 +27,9 @@
 <h3>A little trail of activity</h3>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/contributions.svg" />
-  <img src="./assets/contributions.svg" width="100%" alt="My existing animated contribution snake" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/imchikee/imchikee/contributions/assets/contributions-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/imchikee/imchikee/contributions/assets/contributions.svg" />
+  <img src="https://raw.githubusercontent.com/imchikee/imchikee/contributions/assets/contributions.svg" width="100%" alt="My existing animated contribution snake" />
 </picture>
 
 <details>
