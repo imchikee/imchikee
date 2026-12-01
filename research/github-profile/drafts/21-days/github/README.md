@@ -1,8 +1,12 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-dark-still.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-dark-still.svg" />
-  <source media="(max-width: 600px)" srcset="./assets/hero-mobile-dark.svg" />
-  <img src="./assets/hero-dark.svg" width="100%" alt="Hi, I’m Chikee. Software, close to the system. Still learning. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark-still.svg" />
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/hero-mobile-light-still.svg" />
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/hero-dark-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-light-still.svg" />
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark.svg" />
+  <source media="(max-width: 600px)" srcset="./assets/hero-mobile-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+  <img src="./assets/hero-light.svg" width="100%" alt="Hi, I’m Chikee. Software, close to the system. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
 </picture>
 
 <h3>Where the pieces meet</h3>

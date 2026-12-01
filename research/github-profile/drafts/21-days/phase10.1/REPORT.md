@@ -57,4 +57,9 @@
    - 已清理旧的位图 `hero-*.webp`、`hero-*-still.png`、`hero-card*` 冗余文件；左侧文字在高分屏下纯矢量锐利，浅色访客视角自动呈现圆角深色卡片（见 [浅色访客实测图](profile-github-light-visitor.png) · [桌面深色整页](profile-github-desktop-dark.png) · [移动深色整页](profile-github-mobile-dark.png)）。
 2. **首屏下方彻底留白 + 自包含九格漫画收进页底折叠块**：
    - 去掉首屏下方的独立出处小字；在页底 `<details>About those 21 days…</details>` 中收纳原作致谢与 `Read the comic`，指向自包含高清九格图 [comic-21-days.webp](../github/assets/comic-21-days.webp)（`1254 × 1254`，`669.8 KB`，SHA256 `5e523a5f3567…`，已合并第 5–6 格修订与第 8 格修耳版）。
-3. **下一步（上线前零风险实测）**：先推送至 `work/profile-development`，直接在 GitHub 网页查看开发分支的 `github/README.md` 实测 `hero-dark.svg` 内嵌动图播放与 `Read the comic` 跳转；验证通过后再同步最新 `origin/main` 贡献蛇并发布到根目录 `README.md`。
+3. **2026-12-02 GitHub 线上实测与深浅自适应终稿升级**：
+   - 在真实 GitHub 网页实测 `0ab3b74` 分支预览页，确认 `hero-dark.svg`（桌面）与 `hero-mobile-dark.svg`（`390×844` 移动端）经 GitHub `/raw/` 路径加载，内嵌 39.90 s 动画 WebP 均正常连续播放（非静态化），页底 `<details>` 与 `Read the comic` 跳转 `comic-21-days.webp` 均正常。
+   - 按用户在 GitHub 浅色主题下的实看反馈，完成两项精简与主题统一升级（[build_svg_hero.py](build_svg_hero.py) `--retemplate` 复用原 WebP 无重编码）：
+     - 去除首屏左侧冗余的 `C++ IN 21 DAYS` 与 `Still learning.`，仅保留 `HELLO, I'M` / `Chikee.` / `Software, close to the system.` 三层并重新垂直居中。
+     - 改为透明底 + 补齐浅色自适应版（`hero-light.svg` `4.40 MB` / `hero-mobile-light.svg` `4.16 MB` 及 `-still.svg`），漫画框加 `1 px` 细边（浅色 `#dbe6e0`、深色 `#30363d`），通过 `<picture>` 与页面下方组件保持一致的深浅主题切换（实渲对照见 [浅色桌面](preview-light-desktop-v2.png) · [深色桌面](preview-dark-desktop-v2.png) · [浅色移动](preview-light-mobile-v2.png)）。
+   - 下一步：推送至 `work/profile-development` 在真实 GitHub 网页复验深/浅两套线上效果，确认后再单独准备 `main` 发布。

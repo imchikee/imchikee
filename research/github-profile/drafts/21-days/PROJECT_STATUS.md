@@ -35,7 +35,7 @@
 
 ## 整页整合与下一阶段入口（Phase 10.1）
 
-- **整页整合状态**：第 1–9 幕已全部接入 [index.html](index.html) / [preview-dark.html](preview-dark.html)（39.90 s 连续动作，默认深色方案），同步在 [github/](github/) 升级为纯矢量圆角 SVG 首屏（`hero-dark.svg` `4.40 MB` / `hero-mobile-dark.svg` `4.16 MB`，内嵌 39.90 s 九幕动画 WebP，兼顾深浅模式访客）+ 自包含九格漫画单图 `comic-21-days.webp`（出处与 `Read the comic` 收进页底 `<details>` 折叠块）；下一步先推至 `work/profile-development` 在真实 GitHub 网页实测 SVG 内嵌动图加载，确认无误后再同步至 `main`（见 [phase10.1/REPORT.md](phase10.1/REPORT.md)）。
+- **整页整合状态**：第 1–9 幕已全部接入 [index.html](index.html) / [preview-dark.html](preview-dark.html)（39.90 s 连续动作），[github/](github/) 首屏升级为**透明底深/浅主题自适应纯矢量 SVG**（`hero-dark.svg` / `hero-light.svg` 各 `4.40 MB`，`hero-mobile-dark.svg` / `hero-mobile-light.svg` 各 `4.16 MB`，内嵌 39.90 s 九幕动画 WebP，已精简移除左侧 `C++ IN 21 DAYS` 与 `Still learning.` 仅留三层介绍）+ 自包含九格漫画单图 `comic-21-days.webp`（出处与 `Read the comic` 收进页底 `<details>` 折叠块）；GitHub 真实网页实测已确认内嵌动画 WebP 在桌面与移动端正常播放且漫画跳转正常，当前推送深浅双色终稿至 `work/profile-development` 复验，确认后再单独同步至 `main`（见 [phase10.1/REPORT.md](phase10.1/REPORT.md)）。
 - **发布边界**：根目录 `README.md`、`assets/` 与 `main` 分支均保持未改动；用户验收主页效果并明确授权发布后，再同步最新 `origin/main` 贡献蛇并发布。
 
 ## 当前运行架构与素材入口

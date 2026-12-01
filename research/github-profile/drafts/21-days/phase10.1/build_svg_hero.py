@@ -3,6 +3,8 @@
 from pathlib import Path
 import base64
 import io
+import re
+import sys
 
 from PIL import Image
 
@@ -90,82 +92,113 @@ def encode_still_webp(frame, quality: int = 90, size=None) -> bytes:
     return buf.getvalue()
 
 
-def desktop_svg(webp_b64: str) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 495" width="900" height="495" role="img" aria-label="Hi, I'm Chikee. Software, close to the system. Still learning. C++ in 21 days.">
+THEMES = {
+    "dark": {
+        "hello": "#8dcfba",
+        "name": "#eff4ed",
+        "dot": "#e6b86c",
+        "tagline": "#e6edf3",
+        "frame_stroke": "#30363d",
+    },
+    "light": {
+        "hello": "#357e6b",
+        "name": "#183f3d",
+        "dot": "#c98932",
+        "tagline": "#1f2328",
+        "frame_stroke": "#dbe6e0",
+    },
+}
+
+
+def desktop_svg(webp_b64: str, theme: str = "dark") -> str:
+    c = THEMES[theme]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 495" width="900" height="495" role="img" aria-label="Hi, I'm Chikee. Software, close to the system.">
   <defs>
     <clipPath id="stage-clip">
-      <rect x="372" y="14" width="514" height="467" rx="6" ry="6"/>
+      <rect x="376" y="10" width="522" height="474" rx="10" ry="10"/>
     </clipPath>
   </defs>
-  <rect width="900" height="495" rx="12" ry="12" fill="#0d1117"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="24" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8dcfba">HELLO, I'M</text>
-    <text x="20" y="206" font-size="84" font-weight="700" letter-spacing="-4.5" fill="#eff4ed">Chikee<tspan fill="#e6b86c">.</tspan></text>
-    <text x="24" y="262" font-size="21" font-weight="400" fill="#e6edf3">Software, close to the system.</text>
-    <text x="24" y="302" font-size="18" font-weight="400" fill="#9198a1">Still learning.</text>
-    <text x="24" y="344" font-size="12" font-weight="400" letter-spacing="1.08" fill="#8dcfba">C++ IN 21 DAYS</text>
+    <text x="4" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="{c['hello']}">HELLO, I'M</text>
+    <text x="0" y="262" font-size="84" font-weight="700" letter-spacing="-4.5" fill="{c['name']}">Chikee<tspan fill="{c['dot']}">.</tspan></text>
+    <text x="4" y="316" font-size="21" font-weight="400" fill="{c['tagline']}">Software, close to the system.</text>
   </g>
-  <image x="372" y="14" width="514" height="467" preserveAspectRatio="xMidYMid slice" clip-path="url(#stage-clip)" href="data:image/webp;base64,{webp_b64}"/>
+  <image x="376" y="10" width="522" height="474" preserveAspectRatio="xMidYMid slice" clip-path="url(#stage-clip)" href="data:image/webp;base64,{webp_b64}"/>
+  <rect x="376.5" y="10.5" width="521" height="473" rx="10" ry="10" fill="none" stroke="{c['frame_stroke']}" stroke-width="1"/>
 </svg>
 '''
 
 
-def mobile_svg(webp_b64: str) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 652" width="448" height="652" role="img" aria-label="Hi, I'm Chikee. Software, close to the system. Still learning. C++ in 21 days.">
+def mobile_svg(webp_b64: str, theme: str = "dark") -> str:
+    c = THEMES[theme]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 584" width="448" height="584" role="img" aria-label="Hi, I'm Chikee. Software, close to the system.">
   <defs>
     <clipPath id="stage-clip-m">
-      <rect x="14" y="256" width="420" height="382" rx="6" ry="6"/>
+      <rect x="1" y="176" width="446" height="405" rx="10" ry="10"/>
     </clipPath>
   </defs>
-  <rect width="448" height="652" rx="12" ry="12" fill="#0d1117"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="18" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8dcfba">HELLO, I'M</text>
-    <text x="15" y="114" font-size="74" font-weight="700" letter-spacing="-4" fill="#eff4ed">Chikee<tspan fill="#e6b86c">.</tspan></text>
-    <text x="18" y="162" font-size="20" font-weight="400" fill="#e6edf3">Software, close to the system.</text>
-    <text x="18" y="196" font-size="17" font-weight="400" fill="#9198a1">Still learning.</text>
-    <text x="18" y="232" font-size="12" font-weight="400" letter-spacing="1.08" fill="#8dcfba">C++ IN 21 DAYS</text>
+    <text x="3" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="{c['hello']}">HELLO, I'M</text>
+    <text x="0" y="100" font-size="74" font-weight="700" letter-spacing="-4" fill="{c['name']}">Chikee<tspan fill="{c['dot']}">.</tspan></text>
+    <text x="3" y="148" font-size="20" font-weight="400" fill="{c['tagline']}">Software, close to the system.</text>
   </g>
-  <image x="14" y="256" width="420" height="382" preserveAspectRatio="xMidYMid slice" clip-path="url(#stage-clip-m)" href="data:image/webp;base64,{webp_b64}"/>
+  <image x="1" y="176" width="446" height="405" preserveAspectRatio="xMidYMid slice" clip-path="url(#stage-clip-m)" href="data:image/webp;base64,{webp_b64}"/>
+  <rect x="1.5" y="176.5" width="445" height="404" rx="10" ry="10" fill="none" stroke="{c['frame_stroke']}" stroke-width="1"/>
 </svg>
 '''
 
 
-def pick_best_svg(frames, durations, builder, size, label):
+def extract_webp_b64(svg_path: Path) -> str:
+    text = svg_path.read_text(encoding="utf-8")
+    m = re.search(r'href="data:image/webp;base64,([^"]+)"', text)
+    if not m:
+        raise RuntimeError(f"No embedded WebP found in {svg_path}")
+    return m.group(1)
+
+
+def pick_best_webp_b64(frames, durations, builder, size, label):
     for q in (82, 78, 74, 70, 66, 62):
         raw = encode_animated_webp(frames, durations, quality=q, size=size)
         b64 = base64.b64encode(raw).decode("ascii")
-        svg_text = builder(b64)
-        svg_bytes = svg_text.encode("utf-8")
+        svg_bytes = builder(b64, "dark").encode("utf-8")
         print(f"  [{label}] q={q}: webp={len(raw)/1024:.1f} KB -> svg={len(svg_bytes)/1024:.1f} KB")
         if len(svg_bytes) <= MAX_SVG_BYTES:
-            return svg_text, q, len(svg_bytes)
+            return b64, q
     raise RuntimeError(f"Could not fit {label} under {MAX_SVG_BYTES} bytes")
 
 
 def main():
-    runs = load_stage_runs()
-    frames = [img for img, _ in runs]
-    durations = compute_durations(runs)
-    print(f"Loaded {len(frames)} VFR frames ({sum(durations)/1000:.2f}s)")
+    retemplate = "--retemplate" in sys.argv or not ACTS13_DIR.exists()
+    if retemplate:
+        print("Reusing existing embedded WebP payloads from github/assets/hero-*-dark*.svg...")
+        desk_b64 = extract_webp_b64(GITHUB_ASSETS / "hero-dark.svg")
+        desk_still_b64 = extract_webp_b64(GITHUB_ASSETS / "hero-dark-still.svg")
+        mob_b64 = extract_webp_b64(GITHUB_ASSETS / "hero-mobile-dark.svg")
+        mob_still_b64 = extract_webp_b64(GITHUB_ASSETS / "hero-mobile-dark-still.svg")
+    else:
+        runs = load_stage_runs()
+        frames = [img for img, _ in runs]
+        durations = compute_durations(runs)
+        print(f"Loaded {len(frames)} VFR frames ({sum(durations)/1000:.2f}s)")
+        desk_b64, _ = pick_best_webp_b64(frames, durations, desktop_svg, (528, 480), "desktop")
+        desk_still_b64 = base64.b64encode(encode_still_webp(frames[0], 90, (528, 480))).decode("ascii")
+        mob_b64, _ = pick_best_webp_b64(frames, durations, mobile_svg, (448, 407), "mobile")
+        mob_still_b64 = base64.b64encode(encode_still_webp(frames[0], 90, (448, 407))).decode("ascii")
 
-    # Desktop SVG (528x480 comic embedded inside crisp 900x480 vector SVG)
-    desk_svg, dq, dbytes = pick_best_svg(frames, durations, desktop_svg, (528, 480), "desktop")
-    (GITHUB_ASSETS / "hero-dark.svg").write_text(desk_svg)
-    desk_still = desktop_svg(base64.b64encode(encode_still_webp(frames[0], 90, (528, 480))).decode("ascii"))
-    (GITHUB_ASSETS / "hero-dark-still.svg").write_text(desk_still)
+    for theme in ("dark", "light"):
+        (GITHUB_ASSETS / f"hero-{theme}.svg").write_text(desktop_svg(desk_b64, theme))
+        (GITHUB_ASSETS / f"hero-{theme}-still.svg").write_text(desktop_svg(desk_still_b64, theme))
+        (GITHUB_ASSETS / f"hero-mobile-{theme}.svg").write_text(mobile_svg(mob_b64, theme))
+        (GITHUB_ASSETS / f"hero-mobile-{theme}-still.svg").write_text(mobile_svg(mob_still_b64, theme))
 
-    # Mobile SVG (448x407 comic embedded inside crisp 448x656 vector SVG)
-    mob_svg, mq, mbytes = pick_best_svg(frames, durations, mobile_svg, (448, 407), "mobile")
-    (GITHUB_ASSETS / "hero-mobile-dark.svg").write_text(mob_svg)
-    mob_still = mobile_svg(base64.b64encode(encode_still_webp(frames[0], 90, (448, 407))).decode("ascii"))
-    (GITHUB_ASSETS / "hero-mobile-dark-still.svg").write_text(mob_still)
-
-    print(
-        f"DONE: hero-dark.svg ({dbytes/1024:.1f} KB, q={dq}), "
-        f"hero-dark-still.svg ({len(desk_still)/1024:.1f} KB), "
-        f"hero-mobile-dark.svg ({mbytes/1024:.1f} KB, q={mq}), "
-        f"hero-mobile-dark-still.svg ({len(mob_still)/1024:.1f} KB)"
-    )
+    for name in (
+        "hero-dark.svg", "hero-light.svg",
+        "hero-dark-still.svg", "hero-light-still.svg",
+        "hero-mobile-dark.svg", "hero-mobile-light.svg",
+        "hero-mobile-dark-still.svg", "hero-mobile-light-still.svg",
+    ):
+        size_kb = (GITHUB_ASSETS / name).stat().st_size / 1024
+        print(f"  wrote {name}: {size_kb:.1f} KB")
 
 
 if __name__ == "__main__":
