@@ -122,9 +122,9 @@ def desktop_svg(webp_b64: str, theme: str = "dark") -> str:
   </defs>
   <rect width="900" height="495" rx="12" ry="12" fill="{c['bg']}"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="24" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="{c['hello']}">HELLO, I'M</text>
-    <text x="20" y="262" font-size="84" font-weight="700" letter-spacing="-4.5" fill="{c['name']}">Chikee<tspan fill="{c['dot']}">.</tspan></text>
-    <text x="24" y="316" font-size="21" font-weight="400" fill="{c['tagline']}">Software, close to the system.</text>
+    <text x="19.5" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="{c['hello']}">HELLO, I'M</text>
+    <text x="16.5" y="262" font-size="84" font-weight="700" letter-spacing="-4.5" fill="{c['name']}">Chikee<tspan fill="{c['dot']}">.</tspan></text>
+    <text x="19" y="316" font-size="21" font-weight="400" fill="{c['tagline']}">Software, close to the system.</text>
   </g>
   <image x="372" y="14" width="514" height="467" preserveAspectRatio="xMidYMid slice" clip-path="url(#stage-clip)" href="data:image/webp;base64,{webp_b64}"/>
   <rect x="372.5" y="14.5" width="513" height="466" rx="8" ry="8" fill="none" stroke="{c['frame_stroke']}" stroke-width="1"/>
