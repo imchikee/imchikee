@@ -62,4 +62,7 @@
    - 按用户在 GitHub 浅色主题下的实看反馈，完成两项精简与主题统一升级（[build_svg_hero.py](build_svg_hero.py) `--retemplate` 复用原 WebP 无重编码）：
      - 去除首屏左侧冗余的 `C++ IN 21 DAYS` 与 `Still learning.`，仅保留 `HELLO, I'M` / `Chikee.` / `Software, close to the system.` 三层并重新垂直居中。
      - 改为透明底 + 补齐浅色自适应版（`hero-light.svg` `4.40 MB` / `hero-mobile-light.svg` `4.16 MB` 及 `-still.svg`），漫画框加 `1 px` 细边（浅色 `#dbe6e0`、深色 `#30363d`），通过 `<picture>` 与页面下方组件保持一致的深浅主题切换（实渲对照见 [浅色桌面](preview-light-desktop-v2.png) · [深色桌面](preview-dark-desktop-v2.png) · [浅色移动](preview-light-mobile-v2.png)）。
-   - 下一步：推送至 `work/profile-development` 在真实 GitHub 网页复验深/浅两套线上效果，确认后再单独准备 `main` 发布。
+4. **2026-12-02 四象限异色主题防翻车修复（圆角同色底板）**：
+   - 修复线上复测发现的「系统深色 + GitHub 手动浅色」下透明底深色 SVG 浅字隐身问题：在 [build_svg_hero.py](build_svg_hero.py) 中为深色 Hero 增加 `<rect ... rx="12" ry="12" fill="#0d1117"/>`、浅色 Hero 增加 `<rect ... rx="12" ry="12" fill="#ffffff"/>`，桌面文字左内边距调至 `24 px`（`Chikee.` `x="20"` 光学对齐）、漫画框四周等距留 `14 px` 内缩（`rx="8"`），移动端文字内边距调至 `22 px`、画幅 `448 × 586` 并通过 `--retemplate` 重生全部 8 个 `hero-*.svg`；同步为 `tools-{dark,mobile-dark}.svg` 加 `#0d1117` 圆角底、为 `tools-{light,mobile-light}.svg` 加 `#ffffff` 圆角底（`rx="12"`）。
+   - 同色主题下与页面背景无缝融为一体，异色交叉时自动呈现圆角高对比卡片（本地 Chrome 2× 四象限对照见 [桌面四象限](preview-quadrants-desktop-v3.png) · [移动端三态](preview-quadrants-mobile-v3.png)）。
+   - 下一步：经用户确认 diff 后提交推送至 `work/profile-development` 在真实 GitHub 网页复验，再单独开启 `main` 发布。

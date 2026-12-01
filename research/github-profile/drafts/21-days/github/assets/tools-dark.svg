@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1150" height="174" viewBox="0 0 1150 174" role="img" aria-labelledby="title"><title id="title">Familiar pieces: C, C++, Python, Shell; Linux and QNX; CMake, Conan, Bazel and Git.</title>
+<rect width="1150" height="174" rx="12" ry="12" fill="#0d1117"/>
 <path d="M374 21V153M743 21V153" stroke="#2c4445"/>
 <g font-family="DejaVu Sans Mono,Consolas,monospace" font-size="12" fill="#b0c0bd" letter-spacing="1.3">
 <text x="25" y="28">LANGUAGES</text><text x="407" y="28">SYSTEMS</text><text x="779" y="28">BUILD &amp; VERSIONING</text></g>

@@ -94,6 +94,7 @@ def encode_still_webp(frame, quality: int = 90, size=None) -> bytes:
 
 THEMES = {
     "dark": {
+        "bg": "#0d1117",
         "hello": "#8dcfba",
         "name": "#eff4ed",
         "dot": "#e6b86c",
@@ -101,6 +102,7 @@ THEMES = {
         "frame_stroke": "#30363d",
     },
     "light": {
+        "bg": "#ffffff",
         "hello": "#357e6b",
         "name": "#183f3d",
         "dot": "#c98932",
@@ -115,35 +117,37 @@ def desktop_svg(webp_b64: str, theme: str = "dark") -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 495" width="900" height="495" role="img" aria-label="Hi, I'm Chikee. Software, close to the system.">
   <defs>
     <clipPath id="stage-clip">
-      <rect x="376" y="10" width="522" height="474" rx="10" ry="10"/>
+      <rect x="372" y="14" width="514" height="467" rx="8" ry="8"/>
     </clipPath>
   </defs>
+  <rect width="900" height="495" rx="12" ry="12" fill="{c['bg']}"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="4" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="{c['hello']}">HELLO, I'M</text>
-    <text x="0" y="262" font-size="84" font-weight="700" letter-spacing="-4.5" fill="{c['name']}">Chikee<tspan fill="{c['dot']}">.</tspan></text>
-    <text x="4" y="316" font-size="21" font-weight="400" fill="{c['tagline']}">Software, close to the system.</text>
+    <text x="24" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="{c['hello']}">HELLO, I'M</text>
+    <text x="20" y="262" font-size="84" font-weight="700" letter-spacing="-4.5" fill="{c['name']}">Chikee<tspan fill="{c['dot']}">.</tspan></text>
+    <text x="24" y="316" font-size="21" font-weight="400" fill="{c['tagline']}">Software, close to the system.</text>
   </g>
-  <image x="376" y="10" width="522" height="474" preserveAspectRatio="xMidYMid slice" clip-path="url(#stage-clip)" href="data:image/webp;base64,{webp_b64}"/>
-  <rect x="376.5" y="10.5" width="521" height="473" rx="10" ry="10" fill="none" stroke="{c['frame_stroke']}" stroke-width="1"/>
+  <image x="372" y="14" width="514" height="467" preserveAspectRatio="xMidYMid slice" clip-path="url(#stage-clip)" href="data:image/webp;base64,{webp_b64}"/>
+  <rect x="372.5" y="14.5" width="513" height="466" rx="8" ry="8" fill="none" stroke="{c['frame_stroke']}" stroke-width="1"/>
 </svg>
 '''
 
 
 def mobile_svg(webp_b64: str, theme: str = "dark") -> str:
     c = THEMES[theme]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 584" width="448" height="584" role="img" aria-label="Hi, I'm Chikee. Software, close to the system.">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 586" width="448" height="586" role="img" aria-label="Hi, I'm Chikee. Software, close to the system.">
   <defs>
     <clipPath id="stage-clip-m">
-      <rect x="1" y="176" width="446" height="405" rx="10" ry="10"/>
+      <rect x="14" y="190" width="420" height="382" rx="8" ry="8"/>
     </clipPath>
   </defs>
+  <rect width="448" height="586" rx="12" ry="12" fill="{c['bg']}"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="3" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="{c['hello']}">HELLO, I'M</text>
-    <text x="0" y="100" font-size="74" font-weight="700" letter-spacing="-4" fill="{c['name']}">Chikee<tspan fill="{c['dot']}">.</tspan></text>
-    <text x="3" y="148" font-size="20" font-weight="400" fill="{c['tagline']}">Software, close to the system.</text>
+    <text x="22" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="2" fill="{c['hello']}">HELLO, I'M</text>
+    <text x="18" y="112" font-size="74" font-weight="700" letter-spacing="-4" fill="{c['name']}">Chikee<tspan fill="{c['dot']}">.</tspan></text>
+    <text x="22" y="160" font-size="20" font-weight="400" fill="{c['tagline']}">Software, close to the system.</text>
   </g>
-  <image x="1" y="176" width="446" height="405" preserveAspectRatio="xMidYMid slice" clip-path="url(#stage-clip-m)" href="data:image/webp;base64,{webp_b64}"/>
-  <rect x="1.5" y="176.5" width="445" height="404" rx="10" ry="10" fill="none" stroke="{c['frame_stroke']}" stroke-width="1"/>
+  <image x="14" y="190" width="420" height="382" preserveAspectRatio="xMidYMid slice" clip-path="url(#stage-clip-m)" href="data:image/webp;base64,{webp_b64}"/>
+  <rect x="14.5" y="190.5" width="419" height="381" rx="8" ry="8" fill="none" stroke="{c['frame_stroke']}" stroke-width="1"/>
 </svg>
 '''
 
