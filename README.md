@@ -1,8 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.webp" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.webp" />
-  <img src="./assets/hero-light.webp" width="100%" alt="Hi, I’m Chikee. Software, close to the system. A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." />
-</picture>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-text-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-text-light.svg" /><img src="./assets/hero-text-light.svg" width="41%" alt="Hi, I’m Chikee. Software, close to the system." /></picture><img src="./assets/hero-comic.webp" width="58%" alt="A nine-panel hamster comic: learn C++, study physics and biology, reverse aging, return to day 21 and replace your younger self." /></p>
 
 <h3>Where the pieces meet</h3>
 
