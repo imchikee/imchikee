@@ -2,14 +2,14 @@
 
 <h3>Where the pieces meet</h3>
 
-<p>I work with <strong>C/C++ and embedded systems</strong> — software architecture, cross-platform integration, and getting things to run on <strong>Linux and QNX</strong>.</p>
+<p>I work with <strong>C/C++ and embedded systems</strong> — software architecture, cross-platform integration, and system tuning on <strong>Linux and QNX</strong>.</p>
 
 <p>I like the part where the pieces have to fit: the build, the deployment, and what actually happens at runtime.</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tools-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/tools-light.svg" />
-  <img src="./assets/tools-light.svg" width="100%" alt="Familiar tools: C, C++, Python, Shell; Linux and QNX; CMake, Conan, Bazel and Git." />
+  <img src="./assets/tools-light.svg" width="100%" alt="Familiar tools: C, C++, Python, Shell; Linux and QNX; CMake, Conan, Bazel, Docker and Git." />
 </picture>
 
 <h3>A workbench of my own</h3>
